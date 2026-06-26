@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💖 For You 💖</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+            height:100vh;
+            margin:0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            overflow:hidden;
+        }
+
+        .box{
+            width:80%;
+            max-width:600px;
+        }
+
+        h1{
+            color:white;
+            font-size:3rem;
+        }
+
+        p{
+            color:white;
+            font-size:1.5rem;
+        }
+
+        button{
+            padding:15px 30px;
+            font-size:18px;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+            margin:15px;
+        }
+
+        #nextBtn, #yesBtn{
+            background:#ff4d6d;
+            color:white;
+        }
+
+        #noBtn{
+            background:white;
+            color:#ff4d6d;
+            position:absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1 id="title">💖 Hello 💖</h1>
+    <p id="text">❤️❤️❤️❤️❤️</p>
+
+    <button id="nextBtn">Next ➜</button>
+
+    <div id="proposal" style="display:none;">
+        <button id="yesBtn">YES ❤️</button>
+        <button id="noBtn">NO 😜</button>
+    </div>
+</div>
+
+<script>
+
+const title = document.getElementById("title");
+const text = document.getElementById("text");
+const nextBtn = document.getElementById("nextBtn");
+const proposal = document.getElementById("proposal");
+
+const pages = [
+
+{
+title:"💖 Hi 💖",
+text:"❤️❤️❤️❤️❤️"
+},
+
+{
+title:"💗 Hey you 💗",
+text:"I just wanted to make you smile today."
+},
+
+{
+title:"💞 Wait...",
+text:"Before anything, listen carefully..."
+},
+
+{
+title:"💓 You know what?",
+text:"You mean a lot more to me than I ever say."
+},
+
+{
+title:"💘 And...",
+text:"Every moment with you feels special."
+},
+
+{
+title:"💍 So...",
+text:"Will you be my wife? 💍❤️"
+}
+
+];
+
+let current = 0;
+
+nextBtn.onclick = () => {
+
+title.innerHTML = pages[current].title;
+text.innerHTML = pages[current].text;
+
+if(current === pages.length - 1){
+    nextBtn.style.display = "none";
+    proposal.style.display = "block";
+}
+
+current++;
+};
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 100);
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+});
+
+document.getElementById("yesBtn").onclick = () => {
+
+document.body.innerHTML = `
+<div style="text-align:center; padding:40px;">
+    <h1 style="color:white;font-size:3rem;">
+        💖 SHE SAID YES 💖
+    </h1>
+
+    <p style="color:white;font-size:1.5rem;">
+        Thank you wifey ❤️ my tomato 🍅 my steel keh shop 🏪  
+    </p>
+
+    <p style="color:white;font-size:1.3rem;">
+        I can never live without you...  
+    </p>
+
+    <p style="color:white;font-size:1.3rem;">
+        You are heaven to me 💞
+    </p>
+</div>
+`;
+
+};
+
+</script>
+
+</body>
+</html>
